@@ -1,0 +1,21 @@
+# Prüft wöchentlich auf Updates und öffnet einen Pull Request pro Gruppe.
+# Nichts wird automatisch übernommen: Die CI prüft jeden Pull Request, du entscheidest über das Zusammenführen.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 3
+    groups:
+      # Next.js, React und Tailwind gehören zusammen und werden gemeinsam aktualisiert.
+      framework:
+        patterns: ["next", "eslint-config-next", "react", "react-dom", "@types/react*", "tailwindcss", "@tailwindcss/*"]
+      rest:
+        patterns: ["*"]
+        exclude-patterns: ["next", "eslint-config-next", "react", "react-dom", "@types/react*", "tailwindcss", "@tailwindcss/*"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
