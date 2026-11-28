@@ -42,3 +42,6 @@ next-env.d.ts
 
 # Produktdateien (kostenpflichtig, gehören nicht ins öffentliche Repository)
 /produkte/
+
+# Lokale Wochenberichte und Newsletter-Entwürfe (Stufe 3)
+/berichte/
