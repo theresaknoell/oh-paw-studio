@@ -1,0 +1,76 @@
+<style>
+:root{--bg:#f5f1e9;--surf:#e5dccf;--ink:#443c35;--acc:#626a54;--onacc:#f5f1e9;--line:#b7a99a;--mut:#5d554d}
+@media(prefers-color-scheme:dark){:root{--bg:#231f1b;--surf:#322c26;--ink:#f0eadf;--acc:#b9c0a8;--onacc:#231f1b;--line:#5a5148;--mut:#c4baab}}
+*{box-sizing:border-box}
+.op{background:var(--bg);color:var(--ink);font:17px/1.65 "DM Sans",system-ui,-apple-system,sans-serif;margin:0;padding:0 0 0;-webkit-font-smoothing:antialiased}
+.op h1,.op h2,.op .bt,.op .price,.op .ttl,.op .lead{font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;font-weight:500;margin:0}
+.op a{color:inherit;text-decoration:none}
+.op a:focus-visible,.op input:focus-visible,.op button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.hero{padding:56px 0 48px;text-align:center}
+.label{font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;color:var(--acc);margin:0 0 8px}
+.hero h1{font-size:clamp(44px,9vw,76px);line-height:1.05;margin:8px auto 16px;max-width:14ch}
+.lead{font-size:clamp(20px,3vw,26px);line-height:1.4;color:var(--mut);max-width:34ch;margin:0 auto 28px!important;font-weight:400!important}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 26px;border-radius:999px;background:var(--acc);color:var(--onacc)!important;font-weight:500;font-size:15px;border:0;cursor:pointer;font-family:inherit;transition:background .2s,color .2s}
+.btn:hover{background:var(--ink);color:var(--bg)!important}
+.btn.alt{background:transparent;color:var(--acc)!important;border:1.5px solid var(--acc);margin-left:8px}
+.btn.alt:hover{background:var(--acc);color:var(--onacc)!important}
+.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.cta .btn.alt{margin-left:0}
+.band{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 28px;padding:18px 20px;background:var(--surf);font-size:15px}
+.band span:before{content:"✦ ";color:var(--acc)}
+.world{padding:48px 0 0}
+.wh{margin-bottom:24px}.wh h2{font-size:clamp(28px,5vw,40px);line-height:1.15}.sub{margin:4px 0 0;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px 16px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr);gap:32px 24px}.wrap{padding:0 24px}}
+@media(min-width:1024px){.grid{grid-template-columns:repeat(4,1fr)}.world{padding-top:80px}.wrap{padding:0 32px}.hero{padding:96px 0 80px}}
+.card{display:flex;flex-direction:column;gap:4px}
+.ph{display:block;aspect-ratio:1/1;border-radius:10px;overflow:hidden;background:var(--surf);margin-bottom:8px;transition:transform .2s}
+.card:hover .ph{transform:translateY(-2px)}.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ttl{font-size:22px;line-height:1.2}.price{font-size:20px;color:var(--acc)}
+.card:hover .ttl{text-decoration:underline;text-underline-offset:4px}
+.bundles{margin-top:80px;background:var(--surf);padding:48px 0}
+.bundles h2{font-size:clamp(28px,5vw,40px);margin:0 0 4px}
+.bgrid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:24px}
+@media(min-width:640px){.bgrid{grid-template-columns:repeat(2,1fr)}}@media(min-width:1024px){.bgrid{grid-template-columns:repeat(4,1fr)}}
+.bundle{display:flex;flex-direction:column;gap:6px;padding:24px;border-radius:10px;background:var(--bg);transition:transform .2s}
+.bundle:hover{transform:translateY(-2px)}
+.chip{align-self:flex-start;font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;padding:2px 10px;border-radius:999px;border:1px solid var(--line)}
+.bt{font-size:26px;line-height:1.2}.go{font-size:15px;color:var(--acc);margin-top:6px;font-weight:500}
+.about{padding:80px 0 0;display:grid;gap:16px;max-width:680px}
+.about h2{font-size:clamp(28px,5vw,40px)}.about p{margin:0}
+.news{margin:80px 0 0;padding:48px 24px;border-radius:10px;border:1px solid var(--line);text-align:center}
+.news h2{font-size:clamp(28px,5vw,40px);margin-bottom:8px}
+.news form{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:24px auto 12px;max-width:520px}
+.news label{position:absolute;left:-9999px}
+.news input{flex:1 1 240px;min-height:48px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+.news input:hover{border-color:var(--acc)}
+.fine{font-size:14px;color:var(--mut);margin:0}.msg{min-height:1.6em;margin:8px 0 0;font-size:15px;color:var(--acc)}
+.foot{padding:48px 0;text-align:center;color:var(--mut);font-size:14px}
+@media(prefers-reduced-motion:reduce){.op *{transition:none!important}}
+</style>
+<div class="op">
+<header class="wrap hero">
+<p class="label">Oh Paw Studio</p>
+<h1>Schöner Alltag mit Katze</h1>
+<p class="lead">Ruhige, durchdachte Vorlagen zum Ausdrucken für Pflege, Beschäftigung und Erinnerungen.</p>
+<div class="cta"><a class="btn" href="#produkte">Alle Produkte ansehen</a><a class="btn alt" href="#bundles">Bundles entdecken</a></div>
+</header>
+<div class="band"><span>Sofort-Download als PDF</span><span>Digital und zum Ausdrucken</span><span>Deutsch und Englisch</span></div>
+<main class="wrap" id="produkte">
+<section class="world" id="start"><div class="wh"><p class="label">Start</p><h2>Ankommen</h2><p class="sub">Für den Einzug und das erste Jahr.</p></div><div class="grid"><a class="card" href="https://ohpawstudio.gumroad.com/l/the-new-cat-parent-bundle-de"><span class="ph"><img src="https://public-files.gumroad.com/b6vn86naslrtig6esxa3mhsarkzk" alt="The New Cat Parent Bundle" loading="lazy"></span><span class="ttl">The New Cat Parent Bundle</span><span class="price">19,90 €</span></a><a class="card" href="https://ohpawstudio.gumroad.com/l/the-kitten-care-edition-de"><span class="ph"><img src="https://public-files.gumroad.com/zxgvaxvbqr4jwtzlq63cmefo6ris" alt="The Kitten Care Edition" loading="lazy"></span><span class="ttl">The Kitten Care Edition</span><span class="price">9,90 €</span></a></div></section><section class="world" id="care"><div class="wh"><p class="label">Care</p><h2>Fürsorge</h2><p class="sub">Gesundheit, Termine und Alltag im Blick.</p></div><div class="grid"><a class="card" href="https://ohpawstudio.gumroad.com/l/the-cat-care-journal-de"><span class="ph"><img src="https://public-files.gumroad.com/3cwq9i4qrkvsithbyxng9ux9pma1" alt="The Cat Care Journal" loading="lazy"></span><span class="ttl">The Cat Care Journal</span><span class="price">19,90 €</span></a><a class="card" href="https://ohpawstudio.gumroad.com/l/the-senior-cat-edition-de"><span class="ph"><img src="https://public-files.gumroad.com/4xfpygiyo6teqv1wb2p3sz1sgno2" alt="The Senior Cat Care Edition" loading="lazy"></span><span class="ttl">The Senior Cat Care Edition</span><span class="price">9,90 €</span></a><a class="card" href="https://ohpawstudio.gumroad.com/l/the-multi-cat-household-pack-de"><span class="ph"><img src="https://public-files.gumroad.com/jbo81wo3221cwqk4tlbizb9bglhh" alt="The Multi-Cat Household Pack" loading="lazy"></span><span class="ttl">The Multi-Cat Household Pack</span><span class="price">7,90 €</span></a><a class="card" href="https://ohpawstudio.gumroad.com/l/the-veterinary-records-pack-de"><span class="ph"><img src="https://public-files.gumroad.com/7bprca4e21dedgodelcmazk2fps6" alt="The Veterinary Records Pack" loading="lazy"></span><span class="ttl">The Veterinary Records Pack</span><span class="price">7,90 €</span></a></div></section><section class="world" id="home"><div class="wh"><p class="label">Home</p><h2>Zuhause & Spiel</h2><p class="sub">Beschäftigung, die zu Wohnung und Katze passt.</p></div><div class="grid"><a class="card" href="https://ohpawstudio.gumroad.com/l/the-cat-home-collection-de"><span class="ph"><img src="https://public-files.gumroad.com/9dtr3cp2zxaqz11gihrqz2514dq7" alt="The Cat Home Collection" loading="lazy"></span><span class="ttl">The Cat Home Collection</span><span class="price">19,90 €</span></a><a class="card" href="https://ohpawstudio.gumroad.com/l/the-cat-enrichment-collection-de"><span class="ph"><img src="https://public-files.gumroad.com/1cpkup9l4hhdjeb6eoxsukyc76ky" alt="The Cat Enrichment Collection" loading="lazy"></span><span class="ttl">The Cat Enrichment Collection</span><span class="price">19,90 €</span></a><a class="card" href="https://ohpawstudio.gumroad.com/l/the-diy-enrichment-book-de"><span class="ph"><img src="https://public-files.gumroad.com/3z04ofz00rncrziezr763jklgfiq" alt="The DIY Enrichment Book" loading="lazy"></span><span class="ttl">The DIY Enrichment Book</span><span class="price">12,90 €</span></a><a class="card" href="https://ohpawstudio.gumroad.com/l/the-indoor-cat-activity-planner-de"><span class="ph"><img src="https://public-files.gumroad.com/ll2c49l6tg7h8vxl7jyxoc4m1nrl" alt="The Indoor Cat Activity Planner" loading="lazy"></span><span class="ttl">The Indoor Cat Activity Planner</span><span class="price">9,90 €</span></a><a class="card" href="https://ohpawstudio.gumroad.com/l/30-days-of-cat-enrichment-de"><span class="ph"><img src="https://public-files.gumroad.com/6kgdoaagdnhddewo12q9xda1f6e9" alt="30 Days of Cat Enrichment" loading="lazy"></span><span class="ttl">30 Days of Cat Enrichment</span><span class="price">8,90 €</span></a><a class="card" href="https://ohpawstudio.gumroad.com/l/the-seasonal-enrichment-collection-de"><span class="ph"><img src="https://public-files.gumroad.com/7b9s5wln6vc4zg3ssgn3ifppw54v" alt="The Seasonal Enrichment Collection" loading="lazy"></span><span class="ttl">The Seasonal Enrichment Collection</span><span class="price">7,90 €</span></a></div></section><section class="world" id="memories"><div class="wh"><p class="label">Memories</p><h2>Erinnerungen</h2><p class="sub">Damit die kleinen Momente bleiben.</p></div><div class="grid"><a class="card" href="https://ohpawstudio.gumroad.com/l/erstes-jahr-mit-dir"><span class="ph"><img src="https://public-files.gumroad.com/f000mqos53xco5zlyv1qo76haurn" alt="Mein erstes Jahr mit dir" loading="lazy"></span><span class="ttl">Mein erstes Jahr mit dir</span><span class="price">19,90 €</span></a></div></section>
+</main>
+<section class="bundles" id="bundles"><div class="wrap">
+<p class="label">Bundles</p><h2>Gemeinsam günstiger</h2>
+<p class="sub">Passende Produkte als Set, mit Preisvorteil.</p>
+<div class="bgrid"><a class="bundle" href="https://ohpawstudio.gumroad.com/l/kitten-jahr-bundle"><span class="chip">Bundle</span><span class="bt">Kitten-Jahr</span><span class="price">29,90 €</span><span class="go">Ansehen →</span></a><a class="bundle" href="https://ohpawstudio.gumroad.com/l/zuhause-und-spiel-bundle"><span class="chip">Bundle</span><span class="bt">Zuhause & Spiel</span><span class="price">31,90 €</span><span class="go">Ansehen →</span></a><a class="bundle" href="https://ohpawstudio.gumroad.com/l/senior-begleitung-bundle"><span class="chip">Bundle</span><span class="bt">Senior-Begleitung</span><span class="price">29,90 €</span><span class="go">Ansehen →</span></a><a class="bundle" href="https://ohpawstudio.gumroad.com/l/mehrkatzen-alltag-bundle"><span class="chip">Bundle</span><span class="bt">Mehrkatzen-Alltag</span><span class="price">21,90 €</span><span class="go">Ansehen →</span></a></div></div></section>
+<div class="wrap">
+<section class="about"><p class="label">Über uns</p><h2>Wärme durch Ordnung</h2>
+<p>Oh Paw Studio macht Vorlagen für Menschen, die ihre Katze lieben und ihren Alltag gern ruhig und klar haben. Ohne Schnickschnack, mit viel Weißraum und Liebe zum Detail.</p>
+<p>Alle Produkte gibt es auch auf Englisch. Du findest sie auf den jeweiligen Produktseiten.</p></section>
+<section class="news"><p class="label">Newsletter</p><h2>Neues von Oh Paw Studio</h2>
+<p class="fine" style="max-width:46ch;margin:0 auto">Neue Produkte und Ideen für den Katzenalltag, selten und ohne Spam.</p>
+<form data-gumroad-follow><label for="em">E-Mail-Adresse</label><input id="em" type="email" name="email" placeholder="Deine E-Mail-Adresse" required autocomplete="email"><button class="btn" type="submit">Anmelden</button></form>
+<p class="msg" data-gumroad-follow-message role="status"></p>
+<p class="fine">Du kannst dich jederzeit wieder abmelden.</p></section>
+<footer class="foot">© Oh Paw Studio · Digitale Produkte, nur für den privaten Gebrauch</footer>
+</div></div>

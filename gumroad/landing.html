@@ -1,0 +1,122 @@
+<style>
+:root{--bg:#f5f1e9;--surf:#e5dccf;--ink:#443c35;--acc:#626a54;--onacc:#f5f1e9;--line:#b7a99a;--mut:#5d554d;--sage:#a7ad98}
+@media(prefers-color-scheme:dark){:root{--bg:#231f1b;--surf:#322c26;--ink:#f0eadf;--acc:#b9c0a8;--onacc:#231f1b;--line:#5a5148;--mut:#c4baab;--sage:#6f7662}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg)}
+.lp{background:var(--bg);color:var(--ink);font:17px/1.65 "DM Sans",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:84px}
+.lp h1,.lp h2,.lp h3,.lp .serif{font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;font-weight:500;margin:0}
+.lp a{color:inherit}
+.lp :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.skip{position:absolute;left:-9999px;top:8px;background:var(--ink);color:var(--bg)!important;padding:8px 14px;border-radius:999px;z-index:20}
+.skip:focus{left:8px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.label{font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;color:var(--acc);margin:0 0 8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 30px;border-radius:999px;background:var(--acc);color:var(--onacc)!important;font:500 16px/1.2 inherit;font-family:inherit;border:0;cursor:pointer;text-decoration:none;transition:background .2s,color .2s}
+.btn:hover{background:var(--ink);color:var(--bg)!important}
+.hero{display:grid;gap:40px;padding:48px 0 56px;align-items:center}
+.hero h1{font-size:clamp(42px,8vw,72px);line-height:1.05;margin:4px 0 16px}
+.lead{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(21px,3vw,27px);line-height:1.4;color:var(--mut);margin:0 0 24px;max-width:30ch}
+.buyrow{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.pricebox{font-family:"Cormorant Garamond",Georgia,serif;font-size:34px;line-height:1}
+.was{font-size:20px;color:var(--mut);text-decoration:line-through;margin-left:8px}
+.fine{font-size:14px;color:var(--mut);margin:12px 0 0}
+.stack{position:relative;height:340px;max-width:420px;width:100%;margin:0 auto}
+.pg{position:absolute;width:62%;aspect-ratio:210/297;border-radius:10px;background:var(--surf);border:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:8px}
+.pg i{display:block;height:7px;border-radius:4px;background:var(--line);opacity:.7}
+.pg i.s{width:55%}.pg i.m{width:80%}.pg i.h{height:12px;width:60%;background:var(--acc);opacity:1;margin-bottom:6px}
+.pg b{display:block;height:44px;border-radius:6px;border:1.5px dashed var(--sage);margin-top:4px}
+.pg.a{left:0;top:18px;transform:rotate(-5deg)}.pg.b{right:0;top:0;transform:rotate(4deg);background:var(--bg)}
+.pg .cb{display:flex;gap:8px;align-items:center}.pg .cb span{width:12px;height:12px;border:1.5px solid var(--acc);border-radius:3px;flex:none}.pg .cb i{flex:1}
+.tag{position:absolute;left:50%;bottom:0;transform:translateX(-50%);background:var(--acc);color:var(--onacc);border-radius:999px;padding:6px 18px;font-size:14px;font-weight:500;white-space:nowrap}
+.band{background:var(--surf);padding:18px 20px}
+.band ul{list-style:none;margin:0 auto;padding:0;max-width:1080px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 28px;font-size:15px}
+.band li:before{content:"✦ ";color:var(--acc)}
+section{padding:56px 0 0}
+h2{font-size:clamp(30px,5vw,44px);line-height:1.15;margin-bottom:12px}
+.two{display:grid;gap:20px;margin-top:24px}
+.card{background:var(--surf);border-radius:10px;padding:28px}
+.card h3{font-size:28px;line-height:1.2;margin-bottom:4px}
+.card .pp{font-size:14px;color:var(--mut);margin:0 0 14px}
+.card ul{margin:0;padding-left:20px}.card li{margin:4px 0}
+.steps{display:grid;gap:20px;margin-top:24px;counter-reset:s;padding:0;list-style:none}
+.steps li{counter-increment:s;padding-left:56px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:0;top:-4px;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--acc);color:var(--acc);display:grid;place-items:center;font:500 22px "Cormorant Garamond",Georgia,serif}
+.steps strong{display:block;font-weight:500}
+.save{text-align:center;margin-top:56px;padding:48px 24px;border-radius:10px;border:1px solid var(--line)}
+.save h2{margin-bottom:8px}.save p{margin:0 auto 24px;max-width:46ch;color:var(--mut)}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font:500 22px "Cormorant Garamond",Georgia,serif;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}summary:after{content:"+";color:var(--acc)}details[open] summary:after{content:"–"}
+details p{margin:10px 0 0;color:var(--mut);max-width:62ch}
+.more{text-align:center;padding:40px 0 24px;font-size:15px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:10;box-shadow:0 -4px 18px rgba(0,0,0,.06)}
+.bar .serif{font-size:26px}
+@media(min-width:640px){.two{grid-template-columns:1fr 1fr}.steps{grid-template-columns:repeat(3,1fr)}.wrap{padding:0 24px}}
+@media(min-width:900px){.hero{grid-template-columns:1.1fr .9fr;padding:88px 0 80px}section{padding-top:88px}.bar{display:none}.lp{padding-bottom:0}.wrap{padding:0 32px}}
+@media(prefers-reduced-motion:reduce){.lp *{transition:none!important}html{scroll-behavior:auto}}
+</style>
+<div class="lp">
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap hero">
+<div>
+<p class="label">Oh Paw Studio · Bundle</p>
+<h1 data-gumroad-field="name">Multi-Cat Everyday BUNDLE</h1>
+<p class="lead">One overview for every cat under one roof, plus steady routines for everyday life.</p>
+<div class="buyrow">
+<span class="pricebox"><span data-gumroad-field="price">€21.90</span><span class="was" aria-label="Regular price when bought separately">€27.80</span></span>
+<a class="btn" href="#buy" data-gumroad-action="buy">Get the bundle</a>
+</div>
+<p class="fine">Instant PDF download · 70 pages · You save €5.90</p>
+</div>
+<div class="stack" role="img" aria-label="Illustration of two printable pages: a cat profile sheet and a care checklist">
+<div class="pg a"><i class="h"></i><i class="m"></i><i class="s"></i><b></b><i class="m"></i><i class="s"></i></div>
+<div class="pg b"><i class="h"></i><div class="cb"><span></span><i></i></div><div class="cb"><span></span><i></i></div><div class="cb"><span></span><i class="s"></i></div><div class="cb"><span></span><i></i></div><div class="cb"><span></span><i class="m"></i></div></div>
+<span class="tag">2 products · 70 pages</span>
+</div>
+</header>
+<div class="band"><ul><li>Instant download</li><li>Print as often as you need</li><li>For households with several cats</li></ul></div>
+<main id="main" class="wrap">
+<section>
+<p class="label">Why this bundle</p>
+<h2>Several cats. One calm overview.</h2>
+<p style="max-width:62ch">Life with several cats means plenty going on: different personalities, individual preferences, different food and tasks. This bundle pairs a household overview for everyone with everyday routines you can tick off.</p>
+</section>
+<section aria-labelledby="inside">
+<p class="label">What's inside</p>
+<h2 id="inside">Two products, 70 pages</h2>
+<div class="two">
+<div class="card"><h3>The Multi-Cat Household Pack</h3><p class="pp">18 pages</p>
+<ul><li>Four cat profiles (print as often as you need)</li><li>Resource check: litter boxes, feeding spots, retreats</li><li>"Who Eats What?" feeding overview and weekly task plan</li><li>Health overview for all cats</li><li>Observation page</li><li>Guide for introducing a new cat</li><li>Pet sitter overview and emergency information</li></ul></div>
+<div class="card"><h3>The Cat Care Journal</h3><p class="pp">52 pages</p>
+<ul><li>Cat profile and contacts</li><li>Daily, weekly and monthly care checklists</li><li>Food, water and weight trackers</li><li>Health profile, vaccinations and vet visits</li><li>Emergency information</li></ul></div>
+</div>
+</section>
+<section aria-labelledby="how">
+<p class="label">How it works</p>
+<h2 id="how">Ready in minutes</h2>
+<ol class="steps">
+<li><strong>Download</strong>Get your PDFs right after checkout.</li>
+<li><strong>Print or fill in</strong>Print the pages you need, as often as you like.</li>
+<li><strong>Settle into a routine</strong>Keep every cat's food, health and tasks in one place.</li>
+</ol>
+</section>
+<div class="save" id="buy">
+<p class="label">Bundle price</p>
+<h2><span data-gumroad-field="price">€21.90</span> instead of €27.80</h2>
+<p>You save €5.90 compared to buying the Household Pack and the Care Journal separately.</p>
+<a class="btn" href="#buy" data-gumroad-action="buy">Get the bundle</a>
+<p class="fine" style="margin-top:16px">Digital product, sold as a download. All sales are final, so please check that this is the language version you want before you buy.</p>
+</div>
+<section aria-labelledby="faq">
+<p class="label">Questions</p>
+<h2 id="faq">Good to know</h2>
+<details><summary>What do I receive?</summary><p>Two PDF files with 70 printable pages in total, available for download right after your purchase.</p></details>
+<details><summary>Can I print the pages more than once?</summary><p>Yes. Print as many copies as you need, for example the cat profiles when a new cat joins.</p></details>
+<details><summary>Is this for one cat only?</summary><p>The Household Pack is made for several cats, and the Care Journal works for each cat's everyday routine.</p></details>
+<details><summary>Can I get a refund?</summary><p>Because of the instant access to downloadable files, all sales are final. Contact us if you have trouble accessing or downloading your files.</p></details>
+</section>
+<p class="more">More from the studio: <a href="https://ohpawstudio.gumroad.com">visit the Oh Paw Studio shop</a></p>
+</main>
+<div class="bar"><span class="serif" data-gumroad-field="price">€21.90</span><a class="btn" href="#buy" data-gumroad-action="buy">Get the bundle</a></div>
+</div>
