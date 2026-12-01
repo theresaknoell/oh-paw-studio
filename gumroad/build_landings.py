@@ -122,12 +122,12 @@ def build(p):
     was = f'<span class="was" aria-label="{e(t["sep"])}">{e(money(total, t))}</span>' if is_bundle and total > p["price"] else ""
     buy = lambda cls="btn": f'<a class="{cls}" href="#buy" data-gumroad-action="buy">{e(t["buy"])}</a>'
 
-    if is_bundle and covers:
-        imgs = "".join(f'<img src="{e(c["url"])}" alt="" width="{c.get("width") or 670}" height="{c.get("height") or 670}">' for c in covers[:3])
-        visual = f'<div class="fan n{min(len(covers),3)}" role="img" aria-label="{e(name)}">{imgs}<span class="tag">{len(kids)} {"Produkte" if t["lang"]=="de" else "products"}</span></div>'
-    elif p["covers"]:
+    if p["covers"]:  # eigenes Cover (bei Bundles das Mockup) hat Vorrang
         c = p["covers"][0]
         visual = f'<div class="cover"><img src="{e(c["url"])}" alt="{e(name)}" width="{c.get("width") or 670}" height="{c.get("height") or 670}"></div>'
+    elif is_bundle and covers:  # Fallback: Fächer aus den Covern der enthaltenen Produkte
+        imgs = "".join(f'<img src="{e(c["url"])}" alt="" width="{c.get("width") or 670}" height="{c.get("height") or 670}">' for c in covers[:3])
+        visual = f'<div class="fan n{min(len(covers),3)}" role="img" aria-label="{e(name)}">{imgs}<span class="tag">{len(kids)} {"Produkte" if t["lang"]=="de" else "products"}</span></div>'
     else:
         visual = ""
 
