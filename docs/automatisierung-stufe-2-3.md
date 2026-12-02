@@ -2,7 +2,7 @@
 
 Stand 28.11.2026. Beide Stufen laufen als **geplante Aufgaben in der Claude-App** (keine Zusatzkosten, nur Abo-Verbrauch; laufen nur, solange die App offen ist). Sie veröffentlichen und versenden nichts.
 
-**Status:** Auftragstexte fertig, Themenplan (`docs/themenplan.md`) angelegt. Die beiden geplanten Aufgaben sind noch **nicht angelegt**: das Anlegen braucht deine Freigabe in der Claude-App. Sag Claude einfach „Oh Paw Stufe 2 und 3 anlegen“.
+**Status (02.12.2026):** Stufe 2 ist als geplante Aufgabe `ohpaw-blog-entwurf` angelegt (Mittwoch ca. 9:00, erster Lauf 09.12.2026, Modus Auto). Stufe 3 ist noch **nicht angelegt**: dafür Claude sagen „Oh Paw Stufe 3 anlegen“.
 
 | Stufe | Wann | Ergebnis |
 |---|---|---|
