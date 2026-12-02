@@ -39,8 +39,15 @@ const text = (h) =>
 // Gumroad zeigt Shop- und Produktseiten als eigene Landingpages (iframe). Lesbar bleibt pro Produkt
 // das öffentliche JSON unter /l/<slug>.json (Preis, Titel, Bild, Beschreibung). Eine öffentliche
 // Produktliste gibt es nicht mehr: neue Produkte erkennt der Check nur mit GUMROAD_ACCESS_TOKEN.
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function productJson(slug) {
-  const res = await fetch(`${SHOP}/l/${slug}.json`, { headers: { "user-agent": "Mozilla/5.0 (Oh Paw Studio sync)", accept: "application/json" } });
+  let res;
+  // Kurze Pause pro Abruf und bei „zu viele Anfragen“ (429) bis zu 4-mal mit wachsender Wartezeit erneut versuchen.
+  for (let versuch = 0; versuch < 5; versuch++) {
+    await sleep(versuch ? 5000 * versuch : 400);
+    res = await fetch(`${SHOP}/l/${slug}.json`, { headers: { "user-agent": "Mozilla/5.0 (Oh Paw Studio sync)", accept: "application/json" } });
+    if (res.status !== 429) break;
+  }
   if (res.status === 404) return null;
   if (!res.ok) throw new Error(`${slug}: HTTP ${res.status}`);
   const p = await res.json();
@@ -62,7 +69,7 @@ for (const slug of [...new Set([...local, ...bundleSlugs])]) {
   try {
     const p = await productJson(slug);
     if (!p) continue;
-    listed.set(slug, { name: p.name, cents: p.price_cents, thumb: p.thumbnail_url });
+    listed.set(slug, { name: p.name, cents: p.price_cents, thumb: p.thumbnail_url, covers: (p.covers || []).map((c) => c.url && c.url.split("/").pop()).filter(Boolean) });
     full.set(slug, p);
   } catch (e) {
     failed.push(e.message);
@@ -93,7 +100,9 @@ productsSrc = productsSrc.replace(lineRe, (all, a, slug, b, title, c, price, d, 
   if (!live) return all;
   const newTitle = JSON.stringify(cleanName(live.name));
   const newPrice = String(live.cents / 100);
-  const newImage = live.thumb ? `img("${live.thumb.split("/").pop()}")` : "null";
+  // Ein eigenes Titelbild des Produkts gilt als aktuell, nur sonst wird das Vorschaubild übernommen.
+  const curId = image.match(/img\("([^"]+)"\)/)?.[1];
+  const newImage = curId && live.covers.includes(curId) ? image : live.thumb ? `img("${live.thumb.split("/").pop()}")` : "null";
   if (newTitle !== title) changes.push(`${slug}: Titel ${title} → ${newTitle}`);
   if (Number(price) !== live.cents / 100) changes.push(`${slug}: Preis ${price} € → ${newPrice} €`);
   if (newImage !== image) changes.push(`${slug}: Bild ${image} → ${newImage}`);
