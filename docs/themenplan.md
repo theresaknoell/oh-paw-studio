@@ -4,8 +4,11 @@ Der wöchentliche Claude-Lauf nimmt das **oberste offene Thema** (`[ ]`), schrei
 
 **Themen einschieben:** einfach eine neue Zeile ganz oben in „Offen“ eintragen. Reihenfolge = Priorität.
 Grundlage: `docs/content-konzept.md` (Säulen, Aufbau, Tonalität). Gesundheitsthemen bleiben allgemein und verweisen auf die Tierarztpraxis.
+Stand 02.12.2026: 13 offene Themen, bei 1 Entwurf pro Woche reicht das bis Ende Februar 2027. Saisonale Themen stehen oben.
 
 ## Offen
+- [ ] Silvester mit Katze: ruhig durch die laute Nacht (Rückzugsort, Fenster zu, Routine; bei starker Angst Tierarztpraxis fragen) · Säule: Zuhause · Produkt: Cat Home Collection · **saisonal, bis spätestens 16.12. als Entwurf**
+- [ ] Neues Jahr mit Katze: ein einfacher Plan für Vorsorge, Pflege und Erinnerungen · Säule: Alltag & Pflege · Produkt: Care Journal / Printable Care Planner · **saisonal, Anfang Jänner**
 - [ ] Erstausstattung für Katzen: was wirklich nötig ist · Säule: Der Start · Produkt: New Cat Parent Bundle / Kitten Care Edition
 - [ ] Die ersten sieben Tage mit der neuen Katze · Säule: Der Start · Produkt: Kitten Care Edition
 - [ ] Futterspiele und DIY-Intelligenzspielzeug aus Haushaltsdingen · Säule: Beschäftigung · Produkt: DIY Enrichment Book / Cat Enrichment Collection
