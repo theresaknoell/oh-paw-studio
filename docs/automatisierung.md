@@ -27,4 +27,5 @@ Ist beim nächsten Lauf alles in Ordnung, schließt sich das Issue von selbst. M
 
 ## Grenzen
 - Gumroad hat keine Meldung bei Änderungen; der Check schaut deshalb einmal pro Woche nach.
+- Shop- und Produktseiten sind eigene Landingpages. Der Check liest deshalb jedes Produkt einzeln über `/l/<slug>.json`. Neue Produkte, die noch nicht auf der Website stehen, findet er nur mit einem Gumroad-Token: GitHub → Settings → Secrets and variables → Actions → `GUMROAD_ACCESS_TOKEN` (Gumroad → Settings → Advanced → Applications → Access Token).
 - Preise im Shop können kurzfristig Aktionspreise sein (z. B. Black Friday). Der Sync übernimmt sie nur mit `--write`, den du bewusst startest. Ein Aktionspreis sollte nicht in die Website übernommen werden.

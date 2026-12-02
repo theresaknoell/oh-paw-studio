@@ -36,34 +36,54 @@ const text = (h) =>
       .trim(),
   );
 
-async function page(url) {
-  const res = await fetch(url, { headers: { "user-agent": "Mozilla/5.0 (Oh Paw Studio sync)" } });
-  if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
-  const html = await res.text();
-  const m = html.match(/data-page="(.*?)">\s*<\/div>/s);
-  if (!m) throw new Error(`${url}: keine Seitendaten gefunden`);
-  return JSON.parse(unescapeHtml(m[1])).props;
+// Gumroad zeigt Shop- und Produktseiten als eigene Landingpages (iframe). Lesbar bleibt pro Produkt
+// das öffentliche JSON unter /l/<slug>.json (Preis, Titel, Bild, Beschreibung). Eine öffentliche
+// Produktliste gibt es nicht mehr: neue Produkte erkennt der Check nur mit GUMROAD_ACCESS_TOKEN.
+async function productJson(slug) {
+  const res = await fetch(`${SHOP}/l/${slug}.json`, { headers: { "user-agent": "Mozilla/5.0 (Oh Paw Studio sync)", accept: "application/json" } });
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error(`${slug}: HTTP ${res.status}`);
+  const p = await res.json();
+  return p.is_published === false ? null : p;
 }
 
-// 1) Produkte der Shop-Seite sammeln
-const shopProps = await page(SHOP + "/");
-const listed = new Map();
-(function walk(o) {
-  if (Array.isArray(o)) return o.forEach(walk);
-  if (o && typeof o === "object") {
-    if (o.permalink && o.name && o.url) {
-      const slug = o.url.split("?")[0].split("/").pop();
-      listed.set(slug, { name: o.name, cents: o.price_cents, thumb: o.thumbnail_url });
-    }
-    Object.values(o).forEach(walk);
-  }
-})(shopProps);
-
-// 2) Lokale Produkte lesen
+// 1) Alle bekannten Produkte (Website + Bundles) einzeln von Gumroad holen
 let productsSrc = fs.readFileSync(productsFile, "utf8");
 const lineRe = /^(\s*\{ world: "[a-z]+", slug: ")([^"]+)(", lang: "[a-z]+", title: )("(?:[^"\\]|\\.)*")(, priceEur: )([0-9.]+)(, url: `[^`]+`, image: )(null|img\("[^"]+"\))( \},)$/gm;
 const local = [];
 for (const m of productsSrc.matchAll(lineRe)) local.push(m[2]);
+const bundlesSrc = fs.readFileSync(path.join(root, "src/data/bundles.ts"), "utf8");
+const bundleSlugs = [...bundlesSrc.matchAll(/https:\/\/ohpawstudio\.gumroad\.com\/l\/([^"]+)"/g)].map((m) => m[1]);
+
+const listed = new Map();
+const full = new Map();
+const failed = [];
+for (const slug of [...new Set([...local, ...bundleSlugs])]) {
+  try {
+    const p = await productJson(slug);
+    if (!p) continue;
+    listed.set(slug, { name: p.name, cents: p.price_cents, thumb: p.thumbnail_url });
+    full.set(slug, p);
+  } catch (e) {
+    failed.push(e.message);
+  }
+}
+if (failed.length) {
+  console.error(`Gumroad nicht erreichbar:\n - ${failed.join("\n - ")}`);
+  process.exit(1);
+}
+
+// Optional: komplette Produktliste über die Gumroad-API (nur mit Token), um neue Produkte zu finden.
+let allSlugs = null;
+if (process.env.GUMROAD_ACCESS_TOKEN) {
+  const res = await fetch("https://api.gumroad.com/v2/products", { headers: { authorization: `Bearer ${process.env.GUMROAD_ACCESS_TOKEN}` } });
+  const data = res.ok ? await res.json() : null;
+  if (data?.success) {
+    allSlugs = data.products
+      .filter((p) => p.published)
+      .map((p) => ({ slug: (p.short_url || "").split("/").pop() || p.custom_permalink, name: p.name }));
+  } else console.warn(`! Gumroad-API: HTTP ${res.status}, neue Produkte werden nicht geprüft.`);
+}
 
 const changes = [];
 const cleanName = (n) => n.replace(/ - (de|en)$/i, "");
@@ -94,14 +114,7 @@ const fixSplit = (t) =>
 for (const slug of local) {
   const live = listed.get(slug);
   if (!live || !details[slug]) continue;
-  let props;
-  try {
-    props = (await page(`${SHOP}/l/${slug}`)).product;
-  } catch (e) {
-    console.warn(`! ${slug}: ${e.message}`);
-    continue;
-  }
-  const html = props?.description_html ?? "";
+  const html = full.get(slug)?.description_html ?? "";
   const grab = (re) => [...html.matchAll(re)].map((m) => text(m[1])).filter(Boolean);
   const paras = grab(/<p[^>]*>(.*?)<\/p>/gs).map(fixSplit);
   const lis = grab(/<li[^>]*>(.*?)<\/li>/gs);
@@ -138,18 +151,17 @@ for (const slug of local) {
 // 4) Bericht
 const known = new Set(local);
 // Bundles stehen in src/data/bundles.ts (nicht in products.ts): deren Links und Produkte gesondert prüfen.
-const bundlesSrc = fs.readFileSync(path.join(root, "src/data/bundles.ts"), "utf8");
-const bundleSlugs = [...bundlesSrc.matchAll(/https:\/\/ohpawstudio\.gumroad\.com\/l\/([^"]+)"/g)].map((m) => m[1]);
 const bundleItems = [...bundlesSrc.matchAll(/(?:de|en): \[([^\]]*)\]/g)].flatMap((m) => [...m[1].matchAll(/"([^"]+)"/g)].map((x) => x[1]));
 const bundleProblems = [
   ...bundleSlugs.filter((s) => !listed.has(s)).map((s) => `Bundle-Link nicht im Shop gefunden: ${s}`),
   ...[...new Set(bundleItems)].filter((s) => !known.has(s)).map((s) => `Bundle-Produkt nicht auf der Website: ${s}`),
 ];
-const added = [...listed.keys()].filter((s) => !known.has(s) && !bundleSlugs.includes(s) && s !== "fall-diys");
+const added = (allSlugs ?? []).filter((p) => p.slug && !known.has(p.slug) && !bundleSlugs.includes(p.slug) && p.slug !== "fall-diys");
 const missing = local.filter((s) => !listed.has(s));
-console.log(`Shop: ${listed.size} Produkte, Website: ${local.length} Produkte.\n`);
+console.log(`Gumroad: ${listed.size} von ${local.length + bundleSlugs.length} Produkten/Bundles gefunden${allSlugs ? `, Shop gesamt ${allSlugs.length}` : ""}.\n`);
 console.log(changes.length ? `Änderungen (${changes.length}):\n - ${changes.join("\n - ")}` : "Keine Änderungen: Website und Gumroad stimmen überein.");
-if (added.length) console.log(`\nNEU in Gumroad, noch nicht auf der Website (bitte mit Claude einbauen):\n - ${added.map((s) => `${s} (${listed.get(s).name})`).join("\n - ")}`);
+if (added.length) console.log(`\nNEU in Gumroad, noch nicht auf der Website (bitte mit Claude einbauen):\n - ${added.map((p) => `${p.slug} (${p.name})`).join("\n - ")}`);
+if (!allSlugs) console.log("\n(Neue Produkte nicht geprüft: dafür GUMROAD_ACCESS_TOKEN als GitHub-Secret hinterlegen.)");
 if (bundleProblems.length) console.log(`\nBundles (bitte prüfen):\n - ${bundleProblems.join("\n - ")}`);
 if (missing.length) console.log(`\nAuf der Website, aber nicht mehr in Gumroad (bitte prüfen):\n - ${missing.join("\n - ")}`);
 
